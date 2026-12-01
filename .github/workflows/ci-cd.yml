@@ -12,6 +12,8 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      STATUS: roto
     strategy:
       matrix:
         node-version: [20.x, 22.x]
@@ -23,3 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Check status is roto
+        run: |
+          if [ "$STATUS" != "roto" ]; then
+            echo "Se esperaba status: roto, pero se obtuvo: $STATUS"
+            exit 1
+          fi

@@ -13,7 +13,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      STATUS: ok
+      STATUS: roto
     strategy:
       matrix:
         node-version: [20.x, 22.x]
@@ -25,9 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - name: Fail unless status is roto
+      - name: Check status is roto
         run: |
           if [ "$STATUS" != "roto" ]; then
-            echo "Fallo esperado: se esperaba status 'roto', pero llegó '$STATUS'."
+            echo "Se esperaba status: roto, pero se obtuvo: $STATUS"
             exit 1
           fi

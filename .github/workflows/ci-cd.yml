@@ -13,7 +13,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      STATUS: roto
+      STATUS: ok
     strategy:
       matrix:
         node-version: [20.x, 22.x]
@@ -31,4 +31,3 @@ jobs:
             echo "Fallo esperado: se esperaba status 'roto', pero llegó '$STATUS'."
             exit 1
           fi
-        
